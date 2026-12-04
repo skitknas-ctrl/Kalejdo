@@ -6,7 +6,7 @@ körs som **webbsida** och, inuti ett tunt WebView-skal, som **Android-app**.
 
 - Ägare: Dick (GitHub `skitknas-ctrl`)
 - Källa: https://github.com/skitknas-ctrl/Kalejdo, gren `main`. Repot är **publikt**.
-- Den här mappen (`P:\Appar\Kalejdo\`) är Dicks arbetskopia. Därifrån utvecklas både webbsidan och appen,
+- Den här mappen (`P:\_proj\kalejdo.app\_annat\app\`) är Dicks arbetskopia. Därifrån utvecklas både webbsidan och appen,
   därifrån pushas ändringar till GitHub och därifrån laddas webbsidan upp till VPS:en.
   Redigera inte filerna direkt på servern.
 - Webbsidan är helt statisk. Den har ingen backend, ingen databas, inget PHP, inga cookies, inga externa
@@ -67,7 +67,7 @@ automatiskt ett metadata-block (C2PA) under kopieringen och skiljer sig därför
 här finns också på GitHub, utom `butik-kalla/`. Koppla därför mappen till repot och ta GitHubs versioner:
 
 ```
-cd P:\Appar\Kalejdo
+cd P:\_proj\kalejdo.app\_annat\app
 git init -b main
 git remote add origin https://github.com/skitknas-ctrl/Kalejdo.git
 git fetch origin
@@ -347,7 +347,7 @@ frame() ritar bara den synliga.
 - Samma gränssnittsändringar som webben: standardlager, värden vid reglagen, bakgrundsfärg i panelen, Duplicate,
   10 slumpade saker på varje lager.
 - 2026-11-12 (egen domän): webben har flyttat från gr8eam.com/Kalejdo till **https://kalejdo.app/** (egen Docker-stack och
-  databas kalejdo_db på VPS:en, lokal kod `C:\Users\dick\kod\kalejdo.app`). `LIB_URL` pekar dit; API, delningslänkar
+  databas kalejdo_db på VPS:en, lokal kod `P:\_proj\kalejdo.app`). `LIB_URL` pekar dit; API, delningslänkar
   (`https://kalejdo.app/?k=…`), QR-inloggning och integritetssidan (`https://kalejdo.app/privacy.html`) ligger där.
   Äldre rader ovan som nämner gr8eam.com/Kalejdo gäller numera kalejdo.app. Paketnamnet `com.gr8eam.kalejdo` är oförändrat.
 
@@ -445,3 +445,8 @@ frame() ritar bara den synliga.
 - ÅTERSTÅR: Apple Developer-konto (krävs för TestFlight/App Store och för att alls kunna installera på en telefon), signering i
   bygget, köp av Kalejdo + med StoreKit + kontroll på servern, QR-inloggning (kameran), integritetsuppgifter i App Store Connect.
   Inget är provat på en riktig iPhone.
+
+## Fotboll (2026-12-04, Dick)
+- Ny inbyggd kategori `props/fotboll` (26 objekt: fotbollssaker och GAIS-saker i grönt och svart, ritade av
+  `tools/generators/flat_fotboll.py <utmapp>`). Samma objekt ligger som kategorin Fotboll (gratis) på kalejdo.app, som är det
+  appen normalt visar; den inbyggda kopian används utan nät. GAIS klubbmärke är inte ritat (klubbens varumärke).

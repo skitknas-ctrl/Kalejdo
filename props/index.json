@@ -990,6 +990,142 @@
    ]
   },
   {
+   "id": "fotboll",
+   "name": "Fotboll",
+   "items": [
+    {
+     "id": "fotboll/boot",
+     "name": "Boot",
+     "file": "props/fotboll/boot.svg"
+    },
+    {
+     "id": "fotboll/captain_armband",
+     "name": "Captain armband",
+     "file": "props/fotboll/captain_armband.svg"
+    },
+    {
+     "id": "fotboll/cone",
+     "name": "Cone",
+     "file": "props/fotboll/cone.svg"
+    },
+    {
+     "id": "fotboll/corner_flag",
+     "name": "Corner flag",
+     "file": "props/fotboll/corner_flag.svg"
+    },
+    {
+     "id": "fotboll/cup",
+     "name": "Cup",
+     "file": "props/fotboll/cup.svg"
+    },
+    {
+     "id": "fotboll/football",
+     "name": "Football",
+     "file": "props/fotboll/football.svg"
+    },
+    {
+     "id": "fotboll/football_gais",
+     "name": "Football gais",
+     "file": "props/fotboll/football_gais.svg"
+    },
+    {
+     "id": "fotboll/gais_beanie",
+     "name": "Gais beanie",
+     "file": "props/fotboll/gais_beanie.svg"
+    },
+    {
+     "id": "fotboll/gais_flag",
+     "name": "Gais flag",
+     "file": "props/fotboll/gais_flag.svg"
+    },
+    {
+     "id": "fotboll/gais_letters",
+     "name": "Gais letters",
+     "file": "props/fotboll/gais_letters.svg"
+    },
+    {
+     "id": "fotboll/gais_scarf",
+     "name": "Gais scarf",
+     "file": "props/fotboll/gais_scarf.svg"
+    },
+    {
+     "id": "fotboll/gais_shirt",
+     "name": "Gais shirt",
+     "file": "props/fotboll/gais_shirt.svg"
+    },
+    {
+     "id": "fotboll/gais_sock",
+     "name": "Gais sock",
+     "file": "props/fotboll/gais_sock.svg"
+    },
+    {
+     "id": "fotboll/goal",
+     "name": "Goal",
+     "file": "props/fotboll/goal.svg"
+    },
+    {
+     "id": "fotboll/goalkeeper_glove",
+     "name": "Goalkeeper glove",
+     "file": "props/fotboll/goalkeeper_glove.svg"
+    },
+    {
+     "id": "fotboll/linesman_flag",
+     "name": "Linesman flag",
+     "file": "props/fotboll/linesman_flag.svg"
+    },
+    {
+     "id": "fotboll/mackerel",
+     "name": "Mackerel",
+     "file": "props/fotboll/mackerel.svg"
+    },
+    {
+     "id": "fotboll/medal",
+     "name": "Medal",
+     "file": "props/fotboll/medal.svg"
+    },
+    {
+     "id": "fotboll/pitch",
+     "name": "Pitch",
+     "file": "props/fotboll/pitch.svg"
+    },
+    {
+     "id": "fotboll/red_card",
+     "name": "Red card",
+     "file": "props/fotboll/red_card.svg"
+    },
+    {
+     "id": "fotboll/shin_guard",
+     "name": "Shin guard",
+     "file": "props/fotboll/shin_guard.svg"
+    },
+    {
+     "id": "fotboll/shorts",
+     "name": "Shorts",
+     "file": "props/fotboll/shorts.svg"
+    },
+    {
+     "id": "fotboll/stopwatch",
+     "name": "Stopwatch",
+     "file": "props/fotboll/stopwatch.svg"
+    },
+    {
+     "id": "fotboll/water_bottle",
+     "name": "Water bottle",
+     "file": "props/fotboll/water_bottle.svg"
+    },
+    {
+     "id": "fotboll/whistle",
+     "name": "Whistle",
+     "file": "props/fotboll/whistle.svg"
+    },
+    {
+     "id": "fotboll/yellow_card",
+     "name": "Yellow card",
+     "file": "props/fotboll/yellow_card.svg"
+    }
+   ]
+  },
+  {
    "id": "evaq8",
    "name": "evaQ8",
    "items": [

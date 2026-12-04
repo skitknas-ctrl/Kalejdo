@@ -402,7 +402,7 @@ const STORE = "kalejdo.v1";
 /* Levande bakgrund (2026-11-12): Android-skalets bakgrundstjänst (KalejdoWallpaper) laddar sidan med ?wallpaper=1.
    Då visas bara mönstret i helskärm, inget sparas, och kalejdoskopet hämtas ur WKEY (det användaren valde som bakgrund). */
 const WALL = new URLSearchParams(location.search).has("wallpaper"), WKEY = "kalejdo.wallpaper.v1";
-const CAT_SIZE = {glass: .22, gems: .17, shapes: .18, nature: .19, food: .19, critters: .2, things: .18, electro: .2, christmas: .19, evaq8: .19};
+const CAT_SIZE = {glass: .22, gems: .17, shapes: .18, nature: .19, food: .19, critters: .2, things: .18, electro: .2, christmas: .19, fotboll: .22, evaq8: .19};
 // säkerhetsskyltarnas färger betyder något, så de får aldrig slumpad färgton
 const KEEP_COLOURS = new Set(["evaq8"]);
 const MODE_INFO = {tumble: "things fall and roll as the container turns", fixed: "things stay put and turn with the container"};

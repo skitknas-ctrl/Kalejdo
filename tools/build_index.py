@@ -15,7 +15,7 @@ import re
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "props")
 
 # kategorier i den här ordningen först, övriga i bokstavsordning efter
-ORDER = ["glass", "gems", "shapes", "nature", "food", "critters", "things", "electro", "christmas", "evaq8"]
+ORDER = ["glass", "gems", "shapes", "nature", "food", "critters", "things", "electro", "christmas", "fotboll", "evaq8"]
 NAMES = {
     "glass": "Glass & beads",
     "gems": "Gems",
@@ -26,6 +26,7 @@ NAMES = {
     "things": "Things",
     "electro": "Electro",
     "christmas": "Christmas",
+    "fotboll": "Fotboll",
     "evaq8": "evaQ8",
 }
 
