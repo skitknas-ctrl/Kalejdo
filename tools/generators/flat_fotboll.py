@@ -194,8 +194,12 @@ add('gais_flag', 'GAIS flag', body, 10)
 body = flagga(22, 12, 46, 40, 2, 2, lambda r, c: YE if (r + c) % 2 == 0 else RD, 2.4, 1.1) + stang(18, 10, 62, 4.2, ST, STL, STD) + rrect(17, 60, 6.2, 34, 3, BK) + rect(18, 63, 1.4, 28, BKL)
 add('linesman_flag', "Assistant referee's flag", body, 14)
 
-body = flagga(51, 9, 32, 24, 1, 1, lambda r, c: RD, 2.0, 1.0) + stang(47.5, 6, 96, 3.8, YE, YEL, YED) + circ(49.4, 6.4, 2.6, YED)
-add('corner_flag', 'Corner flag', body, -8)
+# fjäderfot: stången sitter i en spiralfjäder på en gummifot, så att den viker sig om en spelare springer på den
+body = (flagga(34.5, 6, 46, 30, 1, 1, lambda r, c: RD, 2.6, 1.05) + flagga(34.5, 6, 46, 6, 1, 1, lambda r, c: RDL, 2.6, 1.05)
+        + stang(30.5, 4, 80, 4.2, YE, YEL, YED) + circ(32.6, 4.6, 2.9, YED)
+        + rect(30.2, 79, 4.8, 9, STX) + ''.join(rrect(29, y, 7.2, 1.5, 0.75, ST) for y in (79.4, 81.8, 84.2, 86.6))
+        + path('M24 96L27.5 88.5H37.7L41.2 96Z', BK) + path('M27.5 88.5H30L27.2 96H24Z', BKL))
+add('corner_flag', 'Corner flag', body, 6)
 
 # ============================================================ MÖSSAN (randig, med tofs)
 def dome_w(y): return 31 * math.sqrt(max(0, 1 - ((70 - y) / 50) ** 2))
@@ -212,34 +216,141 @@ body += rrect(16, 68, 68, 19, 6, GR) + ''.join(rect(x, 70, 1.3, 15, GRD) for x i
 add('gais_beanie', 'GAIS beanie', body)
 
 # ============================================================ MAKRILLEN (Gais kallas Makrillarna)
-def mh(x):
-    t = (x - 6) / 74
-    return 12.5 * math.sin(math.pi * t ** 0.75) ** 0.9 + 1.7 * t
-xs = [6 + 74 * k / 40 for k in range(41)]
-top = [(x, 50 - mh(x)) for x in xs]
-bot = [(x, 50 + mh(x) * 0.95) for x in reversed(xs)]
-mid = [(x, 50 - mh(x) * 0.12 + 0.9 * math.sin(x * 0.55)) for x in reversed(xs)]
-MB, MBD, MS, MSD = '#1f8f96', '#0f3f49', '#e6edf1', '#b8c5cd'
-body = path('M78 50L95 35L90.5 50L95 65Z', MBD)
-body += poly([(33, 50 - mh(33) + 1.5), (37, 50 - mh(37) - 7.5), (46, 50 - mh(46) + 1.5)], MBD)
-body += poly([(58, 50 - mh(58) + 1), (61, 50 - mh(61) - 4.5), (66, 50 - mh(66) + 1)], MBD)
-body += poly([(58, 50 + mh(58) * 0.95 - 1), (61, 50 + mh(61) * 0.95 + 4), (66, 50 + mh(66) * 0.95 - 1)], MSD)
-for x in (68, 71, 74, 77):
-    body += poly([(x, 50 - mh(x) + 0.6), (x + 1.2, 50 - mh(x) - 2), (x + 2.4, 50 - mh(x + 2.4) + 0.6)], MBD)
-    body += poly([(x, 50 + mh(x) * 0.95 - 0.6), (x + 1.2, 50 + mh(x) * 0.95 + 2), (x + 2.4, 50 + mh(x + 2.4) * 0.95 - 0.6)], MSD)
-body += poly(top + bot, MS)
-body += poly([(x, 50 + mh(x) * 0.55) for x in xs[4:]] + [(x, 50 + mh(x) * 0.95) for x in reversed(xs[4:])], MSD, '0.55')
-body += poly(top + mid, MB)
-x = 21.0
-while x < 76:
-    ya, yb = 50 - mh(x) + 1.2, 50 - mh(x) * 0.2
-    d = yb - ya
-    body += line(f'M{r2(x)} {r2(ya)}q2.4 {r2(d * 0.25)} 0.4 {r2(d * 0.5)}q-2 {r2(d * 0.25)} 0.8 {r2(d * 0.5)}', MBD, 1.25)
-    x += 3.7
-body += poly([(24, 52.5), (33, 54), (30, 58.5), (25.5, 56.5)], MBD, '0.8')
-body += line('M20.5 42.5Q23.5 50 20.5 57', MSD, 0.9) + line('M6.5 50.6L12 52', MBD, 0.8)
-body += circ(14, 48.2, 2.5, WH) + circ(14, 48.2, 1.4, BK)
-add('mackerel', 'Mackerel', body, -12)
+# Detaljerad (Dick 2026-12-05): toningar, tigerränder klippta mot kroppen, fenstrålar. Scomber scombrus i sidovy:
+# spetsig nos, stort öga, två åtskilda ryggfenor, fem småfenor uppe och nere, djupt kluven stjärt.
+def _spline(pts, closed=False, n=8):
+    P, out, m = list(pts), [], len(pts)
+    for i in (range(m) if closed else range(m - 1)):
+        p0 = P[(i - 1) % m] if closed or i > 0 else P[0]
+        p1, p2 = P[i], P[(i + 1) % m]
+        p3 = P[(i + 2) % m] if closed or i + 2 < m else P[-1]
+        for k in range(n):
+            t = k / n; t2, t3 = t * t, t * t * t
+            out.append(tuple(0.5 * ((2 * p1[j]) + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2
+                                    + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3) for j in (0, 1)))
+    if not closed: out.append(P[-1])
+    return out
+def _interp(prof, x):
+    for (xa, ya), (xb, yb) in zip(prof, prof[1:]):
+        if min(xa, xb) <= x <= max(xa, xb) and xa != xb: return ya + (yb - ya) * (x - xa) / (xb - xa)
+    return prof[-1][1]
+def _dp(pts, close=True): return 'M' + 'L'.join(f'{r2(x)} {r2(y)}' for x, y in pts) + ('Z' if close else '')
+
+def makrill():
+    import random
+    rnd = random.Random(7)
+    T = [(3.5, 50.6), (9, 46.9), (17, 43.4), (29, 40.9), (43, 40.2), (57, 41.6), (69, 44.9), (78, 47.9), (84.5, 49.3)]
+    B = [(84.5, 51.3), (78, 52.7), (69, 55.5), (57, 58.6), (43, 59.9), (29, 59.2), (17, 56.8), (9, 54.2)]
+    kropp = _spline(T + B, closed=True, n=8)
+    d = _dp(kropp)
+    Ts, Bs = _spline(T, n=8), _spline(B, n=8)[::-1]
+    ink = '#0b1a20'
+    defs = ('<defs>'
+            '<linearGradient id="mkb" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="60">'
+            '<stop offset="0" stop-color="#0c3440"/><stop offset=".16" stop-color="#136a78"/><stop offset=".33" stop-color="#2fa59a"/>'
+            '<stop offset=".47" stop-color="#9fd6cc"/><stop offset=".58" stop-color="#e3ecef"/><stop offset=".8" stop-color="#ffffff"/>'
+            '<stop offset="1" stop-color="#c3ced5"/></linearGradient>'
+            '<linearGradient id="mkf" gradientUnits="userSpaceOnUse" x1="84" y1="0" x2="97" y2="0">'
+            '<stop offset="0" stop-color="#3b6670"/><stop offset="1" stop-color="#17343c"/></linearGradient>'
+            '<radialGradient id="mke" gradientUnits="userSpaceOnUse" cx="11.4" cy="47.8" r="3">'
+            '<stop offset="0" stop-color="#f6f1d2"/><stop offset=".7" stop-color="#cfc79a"/><stop offset="1" stop-color="#8d8a66"/></radialGradient>'
+            f'<clipPath id="mkc"><path d="{d}"/></clipPath>'
+            '<filter id="mkbl" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="1.1"/></filter>'
+            '<filter id="mkb2" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="0.5"/></filter>'
+            '</defs>')
+
+    def fena(pd, fill, rays, op=.95, rop=.32):
+        s = f'<path d="{pd}" fill="{fill}" fill-opacity="{op}" stroke="{ink}" stroke-opacity=".5" stroke-width=".4" stroke-linejoin="round"/>'
+        if rays: s += f'<path d="{rays}" fill="none" stroke="{ink}" stroke-opacity="{rop}" stroke-width=".3" stroke-linecap="round"/>'
+        return s
+    def stralar(bas, kant, n):
+        """n strålar från baslinjen (två punkter) ut mot en kantlinje (lista av punkter)"""
+        out = ''
+        for k in range(1, n + 1):
+            t = k / (n + 1)
+            bx, by = bas[0][0] + (bas[1][0] - bas[0][0]) * t, bas[0][1] + (bas[1][1] - bas[0][1]) * t
+            i = t * (len(kant) - 1); a = int(min(i, len(kant) - 2)); u = i - a
+            kx, ky = kant[a][0] + (kant[a + 1][0] - kant[a][0]) * u, kant[a][1] + (kant[a + 1][1] - kant[a][1]) * u
+            out += f'M{r2(bx)} {r2(by)}L{r2(bx + (kx - bx) * .93)} {r2(by + (ky - by) * .93)}'
+        return out
+
+    b = defs
+    # --- stjärten: djupt kluven, smala spetsiga flikar
+    b += fena('M83.6 49.3C88.5 46.2 92.8 40.6 96.8 33.6C94.6 42.2 93.2 47.2 90.6 50.3C93.2 53.4 94.6 58.4 96.8 67C92.8 60 88.5 54.4 83.6 51.3Z', 'url(#mkf)',
+              'M84.5 49.8L95.6 36.2M84.8 50L94.6 39.6M85 50.1L93.4 43.2M85.2 50.2L92 46.6M85.2 50.4L92 54M85 50.5L93.4 57.4M84.8 50.6L94.6 61M84.5 50.8L95.6 64.4', rop=.4)
+    # --- första ryggfenan (taggstrålar), andra ryggfenan, analfenan, småfenorna, bukfenan
+    b += fena('M29.6 41.1L32.6 31.4C36.4 33.2 40.6 36.8 43.8 40.5Z', '#2f6570',
+              stralar([(30.4, 40.9), (43.2, 40.4)], [(32.7, 32), (35.5, 33.6), (38.5, 35.9), (41.2, 38.2), (43.4, 40.2)], 10))
+    b += fena('M58.6 42.1C60 38.8 62.2 36.6 64.2 36.2C63.8 38.8 64.8 41.6 67.6 44.6Z', '#2f6570',
+              stralar([(59.4, 42.1), (66.8, 44.1)], [(61, 38.6), (63.8, 36.8), (64.3, 40), (66.6, 43.4)], 6))
+    b += fena('M58.6 58.1C60 61.4 62.2 63.6 64.2 64C63.8 61.4 64.8 58.8 67.6 55.8Z', '#cfd9dd',
+              stralar([(59.4, 58.1), (66.8, 56.3)], [(61, 61.6), (63.8, 63.4), (64.3, 60.2), (66.6, 57)], 6), rop=.25)
+    for x in (69.4, 72, 74.6, 77.2, 79.8):
+        yt, yb = _interp(Ts, x), _interp(Bs, x)
+        b += fena(f'M{r2(x)} {r2(yt + .5)}l1.3 -2.7c.5 1 .9 2 1.5 3.4z', '#2f6570', '')
+        b += fena(f'M{r2(x)} {r2(yb - .5)}l1.3 2.7c.5 -1 .9 -2 1.5 -3.4z', '#cfd9dd', '')
+    b += fena('M27 59L29.4 65C31.2 63.4 32.8 61.4 33.8 59.5Z', '#d3dce0', 'M28.2 59.4L29.6 63.8M29.8 59.5L30.6 62.9M31.4 59.5L31.6 61.9', rop=.25)
+    # --- kroppen
+    b += f'<path d="{d}" fill="url(#mkb)"/>'
+    b += '<g clip-path="url(#mkc)">'
+    # små fjäll på sidan
+    fj, row, y = '', 0, 47.5
+    while y < 58.5:
+        x = 20 + (0.9 if row % 2 else 0)
+        while x < 82:
+            fj += f'M{r2(x)} {r2(y)}a.9 .8 0 0 0 1.8 0'
+            x += 1.8
+        y += 1.35; row += 1
+    b += f'<path d="{fj}" fill="none" stroke="#35505c" stroke-opacity=".16" stroke-width=".22"/>'
+    # skimmer: guld och rosa längs sidan, silverblänk på buken
+    b += '<path d="M18 50.6H80V52.6H18Z" fill="#e9d98a" fill-opacity=".38" filter="url(#mkbl)"/>'
+    b += '<path d="M22 53.4H74V55.2H22Z" fill="#e7a9cd" fill-opacity=".3" filter="url(#mkbl)"/>'
+    b += '<path d="M14 56.4H66V57.6H14Z" fill="#ffffff" fill-opacity=".7" filter="url(#mkbl)"/>'
+    # tigerränderna: mörka vågiga band från ryggen ner strax under sidolinjen
+    x, i = 20.5, 0
+    while x < 82.5:
+        yt = _interp(Ts, x)
+        slut = min(51.4 + rnd.uniform(-1.3, 1.1), _interp(Bs, x) - 1.6) if x < 74 else (yt + _interp(Bs, x)) / 2 + .4
+        h = slut - (yt - .6)
+        if h > 1.2:
+            seg = 3 if h > 6 else 2
+            pd, sgn = f'M{r2(x)} {r2(yt - .6)}', (1 if i % 2 else -1)
+            for s_ in range(seg):
+                a = rnd.uniform(.8, 1.45) * sgn
+                pd += f'q{r2(a)} {r2(h / seg / 2)} {r2(.55 + rnd.uniform(-.25, .25))} {r2(h / seg)}'
+                sgn = -sgn
+            w = rnd.uniform(.95, 1.4) * (1 if x < 70 else .75)
+            b += f'<path d="{pd}" fill="none" stroke="#061820" stroke-opacity=".88" stroke-width="{r2(w)}" stroke-linecap="round" stroke-linejoin="round"/>'
+            if i % 5 == 2 and x < 72:      # en kort mellanrand som inte når ända ner
+                b += f'<path d="M{r2(x + 1.15)} {r2(yt - .4)}q.9 {r2(h * .16)} .1 {r2(h * .34)}" fill="none" stroke="#061820" stroke-opacity=".75" stroke-width=".7" stroke-linecap="round"/>'
+        x += rnd.uniform(1.95, 2.45); i += 1
+    # mörk bruten linje under ränderna och sidolinjen
+    b += f'<path d="{_dp([(xx, 52.7 + .5 * math.sin(xx * .21) - max(0, xx - 62) * .05) for xx in [21 + k * 1.5 for k in range(40)]], False)}" fill="none" stroke="#1d3d47" stroke-opacity=".5" stroke-width=".55" stroke-dasharray="2.4 1.3" stroke-linecap="round"/>'
+    # huvudet: mörk hjässa, ljust gällock
+    b += '<path d="M2 44H21V47.3H2Z" fill="#0a2a34" fill-opacity=".55" filter="url(#mkbl)"/>'
+    b += '<path d="M13.5 50C17 49.4 19.6 51 20.2 54C17.4 55.6 14.4 55.2 12.6 53.4Z" fill="#ffffff" fill-opacity=".6" filter="url(#mkb2)"/>'
+    # ljus rygglinje och mörk bukkant ger rundning
+    b += f'<path d="{_dp([(px, py + 1.5) for px, py in Ts[8:-6]], False)}" fill="none" stroke="#bfeee6" stroke-opacity=".5" stroke-width=".8" filter="url(#mkbl)"/>'
+    b += f'<path d="{_dp([(px, py - .3) for px, py in Bs[4:-4]], False)}" fill="none" stroke="#5f7480" stroke-opacity=".55" stroke-width="1.5" filter="url(#mkbl)"/>'
+    b += '</g>'
+    b += f'<path d="{d}" fill="none" stroke="{ink}" stroke-opacity=".5" stroke-width=".45" stroke-linejoin="round"/>'
+    # stjärtspolens två små kölar
+    b += f'<path d="M81.2 49.5L85.4 49.7M81.2 51.1L85.4 50.9" fill="none" stroke="{ink}" stroke-opacity=".55" stroke-width=".45" stroke-linecap="round"/>'
+    # gällock, förlock, mun, underkäke, näsborre
+    b += f'<path d="M19.4 43.3C23.4 46.6 23.9 52.8 19.8 57.4" fill="none" stroke="{ink}" stroke-opacity=".5" stroke-width=".55" stroke-linecap="round"/>'
+    b += f'<path d="M15.6 45.6C18 48.4 18 53 15.6 56" fill="none" stroke="{ink}" stroke-opacity=".28" stroke-width=".4" stroke-linecap="round"/>'
+    b += f'<path d="M3.7 50.9C6.4 51 9.4 51.6 12 52.8" fill="none" stroke="{ink}" stroke-opacity=".75" stroke-width=".5" stroke-linecap="round"/>'
+    b += f'<path d="M4.6 51.9C7.6 53.9 11.4 54.7 14.6 54.5" fill="none" stroke="{ink}" stroke-opacity=".25" stroke-width=".4" stroke-linecap="round"/>'
+    b += f'<circle cx="6.9" cy="48.9" r=".32" fill="{ink}" fill-opacity=".6"/>'
+    # bröstfenan (ligger utanpå kroppen)
+    b += fena('M21.6 50.3C26 48.4 31.4 49.8 34.2 53.2C29.8 54.2 24.6 53.4 21.6 50.3Z', '#1f4a54',
+              'M22.6 50.5L32.6 52.8M22.6 50.6L31 53.3M22.8 50.4L32.4 51.6M22.8 50.3L30.6 50.4', op=.92, rop=.4)
+    # ögat: ljus iris, stor pupill, blänk, och ögonlockets genomskinliga hinna fram och bak
+    b += '<circle cx="11.6" cy="48.2" r="2.75" fill="url(#mke)" stroke="#0b1a20" stroke-opacity=".6" stroke-width=".35"/>'
+    b += '<circle cx="11.6" cy="48.2" r="1.6" fill="#07090b"/><circle cx="10.95" cy="47.5" r=".55" fill="#fff" fill-opacity=".92"/>'
+    b += '<path d="M9 47.2A2.75 2.75 0 0 0 9.2 49.6A4 4 0 0 1 9 47.2ZM14.2 47.2A2.75 2.75 0 0 1 14 49.6A4 4 0 0 0 14.2 47.2Z" fill="#dfe9ec" fill-opacity=".55"/>'
+    return b
+add('mackerel', 'Mackerel', makrill(), -10)
 
 # ============================================================ MÅLET
 net = '#dfe6eb'
@@ -302,14 +413,17 @@ add('boot', 'Football boot', body, -10)
 # ============================================================ MÅLVAKTSHANDSKEN (handflatan)
 fing = [(27, 21, 10.2, 28), (38.4, 12, 10.6, 36), (50.2, 14, 10.6, 34), (62, 23, 10.2, 27)]
 body = rrect(31.5, 73, 39, 23, 4, BK) + rect(31.5, 80, 39, 6.5, GR) + rrect(57, 79, 16, 8.5, 2, BKL)
-body += grp(rrect(11.8, 42.8, 12.4, 29.4, 6.2, GR) + rrect(13, 44, 10, 27, 5, WH), 'translate(9 1) rotate(-24 24 72)')
+body += grp(rrect(11.8, 42.8, 12.4, 29.4, 6.2, GR) + rrect(13, 44, 10, 27, 5, WH), 'translate(11 2) rotate(-24 24 72)')
 body += ''.join(rrect(x - 1.2, y - 1.2, w + 2.4, h + 2.4, 6.3, GR) for x, y, w, h in fing) + rrect(25.8, 40.8, 47.6, 39.4, 9, GR)
 body += ''.join(rrect(x, y, w, h, 5.1, WH) for x, y, w, h in fing) + rrect(27, 42, 45.2, 37, 8, WH)
 body += ''.join(rect(x + 1.6, y + h * 0.42, w - 3.2, 0.9, WHD) for x, y, w, h in fing)
 body += ''.join(rect(x, 42, 0.9, 9, WHD) for x in (37.6, 49.3, 61.2))
 body += line('M31 60Q42 52 50 66', WHD, 1.1) + line('M33 70Q50 62 68 54', WHD, 1.1)
 body += poly([(66, 44), (72.2, 48), (72.2, 72), (66, 78)], '#000', '0.08')
-add('goalkeeper_glove', 'Goalkeeper glove', body, 10)
+# ett par (Dick 2026-12-05): samma handske två gånger, den högra spegelvänd, tummarna utåt
+par = (grp(body, 'translate(29.5 51) rotate(-9) scale(0.63) translate(-43 -54)')
+       + grp(body, 'translate(70.5 51) rotate(9) scale(-0.63 0.63) translate(-43 -54)'))
+add('goalkeeper_glove', 'Goalkeeper gloves', par)
 
 # ============================================================ BENSKYDDET
 body = (path('M36 8C44 5 56 5 64 8C68 30 68 60 62 90C56 94 44 94 38 90C32 60 32 30 36 8Z', WH)

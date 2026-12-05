@@ -1128,7 +1128,6 @@ ctx.addEventListener("click", e => {
     toast(`Removed ${namn}`, "Undo", () => { S.layers[li].items.splice(i, 0, it); refreshLayerUI(); save(); });
   } else if (b.dataset.a === "duplicate") {
     // en kopia strax bredvid, i samma lager, med samma storlek och vridning
-    if (!usable(it.p)) { closeCtx(); lockedAlert(); return; }
     if (L.items.length >= MAX_PER_LAYER) { closeCtx(); toast(`Layer ${li + 1} is full (${MAX_PER_LAYER} things)`); return; }
     const cp = Object.assign({}, it, {x: it.x + it.s * .5, y: it.y + it.s * .5, w: rnd(0, TAU)});
     const d = Math.hypot(cp.x, cp.y), lim = 1 - cp.s * .42;

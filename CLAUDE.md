@@ -450,3 +450,7 @@ frame() ritar bara den synliga.
 - Ny inbyggd kategori `props/fotboll` (26 objekt: fotbollssaker och GAIS-saker i grönt och svart, ritade av
   `tools/generators/flat_fotboll.py <utmapp>`). Samma objekt ligger som kategorin Fotboll (gratis) på kalejdo.app, som är det
   appen normalt visar; den inbyggda kopian används utan nät. GAIS klubbmärke är inte ritat (klubbens varumärke).
+- 2026-12-05: Duplicate i objektmenyn gjorde ingenting i appen: raden `if (!usable(it.p)) …` var kopierad från webben, men `usable()` och
+  `lockedAlert()` finns bara där (besökarnas låsta objekt), så klicket gav ReferenceError. Raden är borttagen. Vid kopiering av kod från
+  `app.html`: sök efter funktioner som bara finns på webben. Handsken är nu ett par (Dicks begäran), hörnflaggan har fjäderfot och
+  makrillen är detaljerad med toningar (`makrill()` i ritskriptet).
